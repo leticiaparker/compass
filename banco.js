@@ -172,7 +172,7 @@ function criarDemo() {
   if (buscarUsuarioPorEmail('demo@compass.com')) {
     return;
   }
-  const id = criarUsuario('Marina Lopes', 'demo@compass.com', 'compass123');
+  const id = criarUsuario('Teste', 'demo@compass.com', 'compass123');
   salvarRenda(id, 8400);
 
   const exemplos = [
