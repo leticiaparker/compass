@@ -19,12 +19,11 @@ function atualizarModo() {
 
   document.getElementById('campoNome').classList.toggle('escondido', !cadastro);
   document.getElementById('forca').classList.toggle('escondido', !cadastro);
-  document.getElementById('linhaTermos').classList.toggle('escondido', !cadastro);
-  document.getElementById('linhaLembrar').classList.toggle('escondido', cadastro);
   caixaErro.classList.add('escondido');
 
   document.getElementById('nome').required = cadastro;
-  document.getElementById('termos').required = cadastro;
+
+  campoSenha.minLength = cadastro ? 8 : 0;
 
   campoSenha.autocomplete = cadastro ? 'new-password' : 'current-password';
 }
@@ -72,7 +71,7 @@ form.addEventListener('submit', async evento => {
       await api('POST', '/api/cadastro', { nome: document.getElementById('nome').value, email: email, senha: senha });
       window.location.href = 'onboarding.html';
     } else {
-      await api('POST', '/api/login', { email: email, senha: senha, lembrar: document.getElementById('lembrar').checked });
+      await api('POST', '/api/login', { email: email, senha: senha });
       window.location.href = 'painel.html';
     }
   } catch (erro) {

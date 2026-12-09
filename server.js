@@ -50,12 +50,9 @@ function lerToken(requisicao) {
   return '';
 }
 
-function abrirSessao(resposta, usuarioId, lembrar) {
+function abrirSessao(resposta, usuarioId) {
   const token = banco.criarSessao(usuarioId);
-  let cookie = 'sessao=' + token + '; HttpOnly; Path=/; SameSite=Lax';
-  if (lembrar) {
-    cookie = cookie + '; Max-Age=' + (60 * 60 * 24 * 30);
-  }
+  const cookie = 'sessao=' + token + '; HttpOnly; Path=/; SameSite=Lax';
   resposta.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Set-Cookie': cookie });
   resposta.end(JSON.stringify({ ok: true }));
 }
@@ -117,7 +114,7 @@ function tratarApi(metodo, url, requisicao, resposta) {
         return responderJSON(resposta, 409, { erro: 'Já existe uma conta com esse e-mail.' });
       }
       const id = banco.criarUsuario(nome, email, senha);
-      abrirSessao(resposta, id, false);
+      abrirSessao(resposta, id);
     });
     return;
   }
@@ -129,7 +126,7 @@ function tratarApi(metodo, url, requisicao, resposta) {
       if (!usuario || !banco.conferirSenha(String(corpo.senha || ''), usuario.senha_hash)) {
         return responderJSON(resposta, 401, { erro: 'E-mail ou senha incorretos.' });
       }
-      abrirSessao(resposta, usuario.id, corpo.lembrar === true);
+      abrirSessao(resposta, usuario.id);
     });
     return;
   }
