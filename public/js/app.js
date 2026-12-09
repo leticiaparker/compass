@@ -33,8 +33,15 @@ async function api(metodo, url, corpo) {
   if (corpo) {
     opcoes.body = JSON.stringify(corpo);
   }
-  const resposta = await fetch(url, opcoes);
-  const json = await resposta.json();
+  const avisoServidor = 'O servidor do Compass não respondeu. No terminal, rode npm start e abra http://localhost:3000 (o Live Server e o arquivo aberto direto não rodam a API).';
+  let resposta;
+  let json;
+  try {
+    resposta = await fetch(url, opcoes);
+    json = JSON.parse(await resposta.text());
+  } catch (erro) {
+    throw new Error(avisoServidor);
+  }
 
   if (resposta.status === 401 && url !== '/api/login') {
     window.location.href = 'index.html';

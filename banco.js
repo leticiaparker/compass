@@ -1,5 +1,13 @@
-const sqlite = require('node:sqlite');
 const path = require('path');
+
+let sqlite;
+try {
+  sqlite = require('node:sqlite');
+} catch (erro) {
+  console.error('Este projeto precisa do Node.js 22.13 ou mais novo (você está usando o ' + process.version + ').');
+  console.error('Baixe a versão LTS em https://nodejs.org e rode npm start de novo.');
+  process.exit(1);
+}
 const crypto = require('crypto');
 
 const db = new sqlite.DatabaseSync(path.join(__dirname, 'compass.db'));
