@@ -22,8 +22,6 @@ function atualizarModo() {
   caixaErro.classList.add('escondido');
 
   document.getElementById('nome').required = cadastro;
-
-  campoSenha.minLength = cadastro ? 8 : 0;
 }
 
 function atualizarForca() {
