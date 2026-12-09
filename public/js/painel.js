@@ -29,6 +29,10 @@ function desenharBarra(renda, sobraMes) {
   const barra = document.getElementById('barra');
   barra.innerHTML = '';
 
+  const celular = window.innerWidth < 760;
+  const minimoNome = celular ? 22 : 7;
+  const minimoValor = celular ? 16 : 5;
+
   CATEGORIAS.forEach(categoria => {
     let soma = 0;
     ativos().forEach(g => {
@@ -45,8 +49,8 @@ function desenharBarra(renda, sobraMes) {
       bloco.style.color = TINTA[categoria];
       bloco.title = categoria + ': ' + fmt(soma);
       bloco.innerHTML = `
-        <span class="nome">${largura >= 7 ? categoria : ''}</span>
-        <span class="valor num">${largura >= 5 ? fmt0(soma) : ''}</span>`;
+        <span class="nome">${largura >= minimoNome ? categoria : ''}</span>
+        <span class="valor num">${largura >= minimoValor ? fmt0(soma) : ''}</span>`;
       barra.appendChild(bloco);
     }
   });

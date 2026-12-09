@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const banco = require('./banco');
 
@@ -236,5 +237,15 @@ const servidor = http.createServer((requisicao, resposta) => {
 
 servidor.listen(PORTA, () => {
   console.log('Compass rodando em http://localhost:' + PORTA);
+
+  const redes = os.networkInterfaces();
+  Object.keys(redes).forEach(nome => {
+    redes[nome].forEach(rede => {
+      if (rede.family === 'IPv4' && !rede.internal) {
+        console.log('No celular (mesmo Wi-Fi): http://' + rede.address + ':' + PORTA);
+      }
+    });
+  });
+
   console.log('Conta de teste: demo@compass.com / compass123');
 });

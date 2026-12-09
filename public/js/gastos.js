@@ -132,7 +132,7 @@ function criarLinha(g) {
     <span class="dia num">dia ${g.dia}</span>
     <span class="situacao"><span class="tag ${s.classe}">${s.texto}</span></span>
     <span class="valor miudo">R$ <input type="text" class="campo-valor num" value="${valorTexto(g.valor)}" aria-label="Valor"></span>
-    <button class="btn btn-icone ${g.pago ? 'marcado' : ''}" title="${g.pago ? 'Marcado como pago' : 'Marcar como pago'}">✓ ${g.pago ? 'Pago' : 'Pagar'}</button>
+    <button class="btn btn-icone btn-pagar ${g.pago ? 'marcado' : ''}" title="${g.pago ? 'Marcado como pago' : 'Marcar como pago'}">✓ ${g.pago ? 'Pago' : 'Pagar'}</button>
     <button class="btn btn-icone" title="Excluir gasto">Excluir</button>`;
 
   linha.querySelector('.chave').addEventListener('change', () => salvarGasto(g.id, { ativo: !g.ativo }));
