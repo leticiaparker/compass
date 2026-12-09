@@ -24,8 +24,6 @@ function atualizarModo() {
   document.getElementById('nome').required = cadastro;
 
   campoSenha.minLength = cadastro ? 8 : 0;
-
-  campoSenha.autocomplete = cadastro ? 'new-password' : 'current-password';
 }
 
 function atualizarForca() {
@@ -56,9 +54,8 @@ document.querySelectorAll('input[name="modo"]').forEach(radio => {
 campoSenha.addEventListener('input', atualizarForca);
 
 document.getElementById('mostrarSenha').addEventListener('click', evento => {
-  const visivel = campoSenha.type === 'text';
-  campoSenha.type = visivel ? 'password' : 'text';
-  evento.target.textContent = visivel ? 'Mostrar' : 'Ocultar';
+  const oculta = campoSenha.classList.toggle('senha-oculta');
+  evento.target.textContent = oculta ? 'Mostrar' : 'Ocultar';
 });
 
 form.addEventListener('submit', async evento => {

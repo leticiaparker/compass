@@ -30,7 +30,7 @@
     </section>
 
     <section class="auth-form">
-      <form id="formAuth">
+      <form id="formAuth" autocomplete="off">
         <div class="seg">
           <label><input type="radio" name="modo" value="login" checked> Entrar</label>
           <label><input type="radio" name="modo" value="cadastro"> Criar conta</label>
@@ -43,18 +43,18 @@
 
         <div class="campo escondido" id="campoNome">
           <label for="nome">Nome</label>
-          <input class="input" type="text" id="nome" name="nome" autocomplete="name" placeholder="Como você quer ser chamado">
+          <input class="input" type="text" id="nome" name="nome" autocomplete="off" placeholder="Como você quer ser chamado">
         </div>
 
         <div class="campo">
           <label for="email">E-mail</label>
-          <input class="input" type="email" id="email" name="email" autocomplete="username" placeholder="voce@email.com" required>
+          <input class="input" type="email" id="email" name="email" autocomplete="off" placeholder="voce@email.com" required>
         </div>
 
         <div class="campo">
           <label for="senha">Senha</label>
           <div class="linha-senha">
-            <input class="input" type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
+            <input class="input senha-oculta" type="text" id="senha" name="senha" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sua senha" required>
             <button class="btn btn-pequeno" type="button" id="mostrarSenha">Mostrar</button>
           </div>
           <div class="forca escondido" id="forca">

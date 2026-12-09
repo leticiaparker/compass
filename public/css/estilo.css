@@ -567,6 +567,8 @@ main {
 
 .linha-senha .input { flex: 1; }
 
+.senha-oculta { -webkit-text-security: disc; }
+
 .forca { display: flex; align-items: center; gap: 5px; margin-top: 9px; }
 
 .forca span { flex: 1; height: 3px; border-radius: 2px; background-color: #ddd6ca; }
