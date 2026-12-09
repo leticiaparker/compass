@@ -19,7 +19,6 @@ function atualizarModo() {
 
   document.getElementById('campoNome').classList.toggle('escondido', !cadastro);
   document.getElementById('forca').classList.toggle('escondido', !cadastro);
-  document.getElementById('esqueci').classList.toggle('escondido', cadastro);
   caixaErro.classList.add('escondido');
 
   document.getElementById('nome').required = cadastro;
@@ -51,11 +50,6 @@ document.querySelectorAll('input[name="modo"]').forEach(radio => {
 });
 
 campoSenha.addEventListener('input', atualizarForca);
-
-document.getElementById('esqueci').addEventListener('click', evento => {
-  evento.preventDefault();
-  mostrarErro('A recuperação de senha por e-mail ainda não faz parte desta versão.');
-});
 
 document.getElementById('mostrarSenha').addEventListener('click', evento => {
   const oculta = campoSenha.classList.toggle('senha-oculta');
