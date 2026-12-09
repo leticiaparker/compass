@@ -43,18 +43,18 @@
 
         <div class="campo escondido" id="campoNome">
           <label for="nome">Nome</label>
-          <input class="input" type="text" id="nome" placeholder="Como você quer ser chamado">
+          <input class="input" type="text" id="nome" name="nome" autocomplete="name" placeholder="Como você quer ser chamado">
         </div>
 
         <div class="campo">
           <label for="email">E-mail</label>
-          <input class="input" type="email" id="email" placeholder="voce@email.com" required>
+          <input class="input" type="email" id="email" name="email" autocomplete="username" placeholder="voce@email.com" required>
         </div>
 
         <div class="campo">
           <label for="senha">Senha</label>
           <div class="linha-senha">
-            <input class="input" type="password" id="senha" placeholder="Sua senha" required>
+            <input class="input" type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
             <button class="btn btn-pequeno" type="button" id="mostrarSenha">Mostrar</button>
           </div>
           <div class="forca escondido" id="forca">
@@ -63,26 +63,18 @@
           </div>
         </div>
 
-        <div id="linhaLembrar" class="entre">
-          <label class="check"><input type="checkbox" id="lembrar" checked> Manter conectado</label>
-          <a href="#" id="esqueci">Esqueci a senha</a>
-        </div>
+        <label class="check" id="linhaLembrar">
+          <input type="checkbox" id="lembrar" checked> Manter conectado
+        </label>
 
         <label class="check escondido" id="linhaTermos">
           <input type="checkbox" id="termos">
-          <span>Concordo com os <a href="#">termos de uso</a> e com a <a href="#">política de privacidade</a>.</span>
+          <span>Concordo com os termos de uso e com a política de privacidade.</span>
         </label>
 
         <p class="erro escondido" id="erro"></p>
 
         <button class="btn btn-primario btn-bloco" type="submit" id="botaoEnviar">Entrar</button>
-
-        <div class="ou">ou</div>
-
-        <div class="acoes">
-          <button class="btn" type="button" style="flex:1" id="google">Continuar com Google</button>
-          <button class="btn" type="button" style="flex:1" id="apple">Continuar com Apple</button>
-        </div>
 
         <p class="miudo" id="rodape">Seus dados ficam guardados no banco de dados do Compass. Para testar: demo@compass.com / compass123</p>
       </form>

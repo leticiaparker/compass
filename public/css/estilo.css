@@ -579,10 +579,6 @@ main {
 
 .check input { accent-color: #b68235; margin-top: 3px; }
 
-.ou { display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #6f675c; }
-
-.ou::before, .ou::after { content: ''; flex: 1; height: 1px; background-color: #ddd6ca; }
-
 .erro { margin: 0; padding: 9px 12px; font-size: 13px; color: #8c1d18; background-color: #fbe9e7; border-radius: 6px; }
 
 .onb-topo { display: flex; align-items: center; gap: 18px; padding: 15px 30px; border-bottom: 1px solid #ddd6ca; }

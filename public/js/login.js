@@ -22,6 +22,11 @@ function atualizarModo() {
   document.getElementById('linhaTermos').classList.toggle('escondido', !cadastro);
   document.getElementById('linhaLembrar').classList.toggle('escondido', cadastro);
   caixaErro.classList.add('escondido');
+
+  document.getElementById('nome').required = cadastro;
+  document.getElementById('termos').required = cadastro;
+
+  campoSenha.autocomplete = cadastro ? 'new-password' : 'current-password';
 }
 
 function atualizarForca() {
@@ -57,19 +62,6 @@ document.getElementById('mostrarSenha').addEventListener('click', evento => {
   evento.target.textContent = visivel ? 'Mostrar' : 'Ocultar';
 });
 
-document.getElementById('esqueci').addEventListener('click', evento => {
-  evento.preventDefault();
-  mostrarErro('A recuperação de senha por e-mail ainda não faz parte desta versão.');
-});
-
-document.getElementById('google').addEventListener('click', () => {
-  mostrarErro('Entrar com Google ainda não faz parte desta versão. Use e-mail e senha.');
-});
-
-document.getElementById('apple').addEventListener('click', () => {
-  mostrarErro('Entrar com Apple ainda não faz parte desta versão. Use e-mail e senha.');
-});
-
 form.addEventListener('submit', async evento => {
   evento.preventDefault();
   const email = document.getElementById('email').value;
@@ -77,10 +69,6 @@ form.addEventListener('submit', async evento => {
 
   try {
     if (modo() === 'cadastro') {
-      if (!document.getElementById('termos').checked) {
-        mostrarErro('Para criar a conta, aceite os termos de uso.');
-        return;
-      }
       await api('POST', '/api/cadastro', { nome: document.getElementById('nome').value, email: email, senha: senha });
       window.location.href = 'onboarding.html';
     } else {
