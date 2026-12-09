@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: calendário</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass <span class="saudacao" id="saudacao"></span></div>
+    <nav>
+      <a href="painel.html">Painel</a>
+      <a href="gastos.html">Gastos fixos</a>
+      <a href="calendario.html" aria-current="page">Calendário</a>
+      <a href="projecao.html">Projeção</a>
+      <a href="metas.html">Metas</a>
+    </nav>
+    <div class="topo-fim">
+      <span class="mes-atual" id="mesAtual"></span>
+      <button class="btn btn-fantasma btn-pequeno" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="kick">Calendário</div>
+    <div class="cabecalho-pagina">
+      <h1 id="mesTitulo"></h1>
+      <div class="acoes">
+        <button class="btn btn-pequeno" id="anterior" title="Mês anterior">‹</button>
+        <button class="btn btn-pequeno" id="hoje">Mês atual</button>
+        <button class="btn btn-pequeno" id="proximo" title="Próximo mês">›</button>
+      </div>
+    </div>
+    <p class="apoio" id="nota"></p>
+
+    <div class="colunas" style="margin-top:20px">
+      <div class="coluna-principal">
+        <div class="semana-nomes">
+          <span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span>
+        </div>
+        <div class="grade" id="grade"></div>
+        <div class="legenda-cal" id="legenda"></div>
+      </div>
+
+      <aside class="lateral">
+        <div class="lbl">Semanas do mês</div>
+        <div id="semanas"></div>
+        <div class="cartao dourado" style="margin-top:22px">
+          <span class="lbl">Orientador</span>
+          <h3>Concentre no começo do mês</h3>
+          <p id="dica"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/calendario.js"></script>
+</body>
+</html>

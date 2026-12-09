@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: painel</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass <span class="saudacao" id="saudacao"></span></div>
+    <nav>
+      <a href="painel.html" aria-current="page">Painel</a>
+      <a href="gastos.html">Gastos fixos</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="projecao.html">Projeção</a>
+      <a href="metas.html">Metas</a>
+    </nav>
+    <div class="topo-fim">
+      <span class="mes-atual" id="mesAtual"></span>
+      <button class="btn btn-fantasma btn-pequeno" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabecalho-pagina">
+      <div>
+        <div class="kick">Painel do mês</div>
+        <h1 id="titulo">Seus compromissos fixos</h1>
+        <p class="apoio">Ajuste a renda, marque o que já pagou e desligue gastos na lista para simular. Os números acompanham na hora.</p>
+      </div>
+      <div class="acoes">
+        <a class="btn" href="importar.html">Importar extrato</a>
+        <a class="btn btn-primario" href="gastos.html#novo">+ Novo gasto fixo</a>
+      </div>
+    </div>
+
+    <div class="resumo">
+      <div class="bloco">
+        <label class="lbl" for="renda">Renda média</label>
+        <div class="campo-renda">
+          <span>R$</span>
+          <input class="num" type="text" id="renda">
+        </div>
+        <div class="miudo">clique para ajustar</div>
+      </div>
+      <div class="bloco">
+        <div class="lbl">Comprometido com fixos</div>
+        <div class="valor-grande num" id="total"></div>
+        <div class="miudo" id="totalNota"></div>
+      </div>
+      <div class="bloco">
+        <div class="lbl">Sobra livre</div>
+        <div class="valor-grande num destaque" id="sobra"></div>
+        <div class="miudo" id="sobraNota"></div>
+      </div>
+    </div>
+
+    <div class="barra-renda" id="barra"></div>
+    <div class="legenda-barra miudo">
+      <span>cada bloco é uma categoria; a largura é o quanto ela toma da renda</span>
+      <span class="num" id="escala"></span>
+    </div>
+
+    <div class="colunas">
+      <div class="coluna-principal">
+        <div class="subtitulo">
+          <h4>Próximos vencimentos</h4>
+          <a href="calendario.html">Ver o mês inteiro</a>
+        </div>
+        <div id="proximos"></div>
+
+        <div class="subtitulo" style="margin-top:30px">
+          <h4>Comparado aos meses anteriores</h4>
+        </div>
+        <div class="historico" id="historico"></div>
+      </div>
+
+      <aside class="lateral">
+        <div class="kick">Orientador</div>
+        <div id="alertas"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

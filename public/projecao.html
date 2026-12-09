@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: projeção</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass <span class="saudacao" id="saudacao"></span></div>
+    <nav>
+      <a href="painel.html">Painel</a>
+      <a href="gastos.html">Gastos fixos</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="projecao.html" aria-current="page">Projeção</a>
+      <a href="metas.html">Metas</a>
+    </nav>
+    <div class="topo-fim">
+      <span class="mes-atual" id="mesAtual"></span>
+      <button class="btn btn-fantasma btn-pequeno" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="kick">Projeção</div>
+    <h1>Os próximos seis meses</h1>
+    <p class="apoio" style="margin-bottom:28px">Repetimos seus gastos fixos mês a mês e somamos os que caem só em certas épocas: IPVA, seguro, o décimo terceiro do contador. A linha tracejada é a sua sobra média.</p>
+
+    <div class="grafico-proj" id="grafico"></div>
+    <div class="meses-proj" id="meses"></div>
+
+    <div class="cartoes">
+      <div class="cartao">
+        <span class="lbl">Mês mais apertado</span>
+        <h3 id="apertadoTitulo"></h3>
+        <p id="apertadoTexto"></p>
+      </div>
+      <div class="cartao">
+        <span class="lbl">Guardando por mês</span>
+        <h3 id="reservaTitulo"></h3>
+        <p>Separar esse valor a partir de agora cobre os meses de conta extra sem mexer na reserva.</p>
+      </div>
+      <div class="cartao">
+        <span class="lbl">Se cortar o que está desligado</span>
+        <h3 id="corteTitulo"></h3>
+        <p id="corteTexto"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/projecao.js"></script>
+</body>
+</html>

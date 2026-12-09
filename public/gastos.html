@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: gastos fixos</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass <span class="saudacao" id="saudacao"></span></div>
+    <nav>
+      <a href="painel.html">Painel</a>
+      <a href="gastos.html" aria-current="page">Gastos fixos</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="projecao.html">Projeção</a>
+      <a href="metas.html">Metas</a>
+    </nav>
+    <div class="topo-fim">
+      <span class="mes-atual" id="mesAtual"></span>
+      <button class="btn btn-fantasma btn-pequeno" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabecalho-pagina">
+      <div>
+        <div class="kick">Gastos fixos</div>
+        <h1 id="titulo"></h1>
+      </div>
+      <div class="acoes">
+        <button class="btn" id="restaurar">Restaurar simulação</button>
+        <button class="btn btn-primario" id="abrirNovo">+ Novo gasto fixo</button>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid #ddd6ca;margin:22px 0">
+
+    <div class="filtros">
+      <span class="lbl">Agrupar por</span>
+      <div class="seg">
+        <label><input type="radio" name="agrupar" value="categoria" checked> Categoria</label>
+        <label><input type="radio" name="agrupar" value="vencimento"> Vencimento</label>
+        <label><input type="radio" name="agrupar" value="conta"> Pessoal / trabalho</label>
+      </div>
+      <span class="lbl">Mostrar</span>
+      <div class="seg">
+        <label><input type="radio" name="filtro" value="todos" checked> Todos</label>
+        <label><input type="radio" name="filtro" value="abertos"> Em aberto</label>
+        <label><input type="radio" name="filtro" value="desligados"> Desligados</label>
+      </div>
+      <span class="miudo">ordenado por dia de vencimento · clique no nome ou no valor para editar</span>
+    </div>
+
+    <form class="form-novo escondido" id="formNovo">
+      <div class="campo" style="flex:2 1 190px">
+        <label for="novoNome">Descrição</label>
+        <input class="input" type="text" id="novoNome" placeholder="ex. Seguro do carro" required>
+      </div>
+      <div class="campo" style="flex:1 1 150px">
+        <label for="novoCategoria">Categoria</label>
+        <select class="input" id="novoCategoria">
+          <option>Moradia</option>
+          <option>Trabalho</option>
+          <option>Saúde</option>
+          <option>Transporte</option>
+          <option>Assinaturas</option>
+          <option>Educação</option>
+        </select>
+      </div>
+      <div class="campo" style="flex:1 1 130px">
+        <label for="novoConta">Conta</label>
+        <select class="input" id="novoConta">
+          <option>Pessoal</option>
+          <option>Trabalho</option>
+        </select>
+      </div>
+      <div class="campo" style="flex:0 1 88px">
+        <label for="novoDia">Dia</label>
+        <input class="input" type="number" id="novoDia" min="1" max="31" value="10" required>
+      </div>
+      <div class="campo" style="flex:0 1 140px">
+        <label for="novoValor">Valor (R$)</label>
+        <input class="input" type="text" id="novoValor" placeholder="0,00" required>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-primario" type="submit">Adicionar</button>
+        <button class="btn btn-fantasma" type="button" id="cancelarNovo">Cancelar</button>
+      </div>
+    </form>
+
+    <div id="grupos"></div>
+
+    <div class="rodape-lista">
+      <span class="lbl">Total do filtro</span>
+      <span class="num valor-grande" style="font-size:22px;margin:0 0 0 auto" id="totalFiltro"></span>
+      <span class="miudo" id="desligadosTexto"></span>
+    </div>
+  </main>
+
+  <div class="modal-fundo escondido" id="modalExcluir">
+    <div class="modal" role="dialog" aria-labelledby="modalTitulo">
+      <h3 id="modalTitulo"></h3>
+      <p class="apoio" id="modalTexto"></p>
+      <div class="modal-acoes">
+        <button class="btn btn-fantasma" id="cancelarExcluir">Cancelar</button>
+        <button class="btn" id="soDesligar">Só desligar</button>
+        <button class="btn btn-primario" id="confirmarExcluir">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/gastos.js"></script>
+</body>
+</html>

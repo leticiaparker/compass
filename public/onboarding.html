@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: configuração</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="onb-topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass</div>
+    <span class="miudo" id="passoTexto">Passo 1 de 3</span>
+    <button class="btn btn-fantasma" id="pular">Pular configuração</button>
+  </header>
+
+  <div class="progresso">
+    <span class="feito"></span><span></span><span></span>
+  </div>
+
+  <main class="onb-corpo">
+
+    <section class="passo" id="passo0">
+      <div class="kick">Passo um</div>
+      <h2>Quanto você recebe por mês, em média?</h2>
+      <p class="apoio">Como autônomo sua renda oscila. Use a média dos últimos meses: o Compass trabalha com ela e avisa quando um mês fica abaixo do normal. Você pode mudar depois.</p>
+      <div class="renda-grande">
+        <span>R$</span>
+        <input class="num" type="text" id="renda" value="8.400,00" aria-label="Renda média por mês">
+      </div>
+      <div class="acoes" style="margin-top:16px">
+        <button class="btn btn-pequeno atalho-renda" type="button" data-valor="5000">R$ 5.000</button>
+        <button class="btn btn-pequeno atalho-renda" type="button" data-valor="8400">R$ 8.400</button>
+        <button class="btn btn-pequeno atalho-renda" type="button" data-valor="12000">R$ 12.000</button>
+      </div>
+    </section>
+
+    <section class="passo escondido" id="passo1">
+      <div class="kick">Passo dois</div>
+      <h2>Seus primeiros gastos fixos</h2>
+      <p class="apoio">Marque o que você paga todo mês. Já deixamos os valores médios preenchidos: ajuste os seus depois, na lista.</p>
+      <div class="chips" id="chips"></div>
+      <div class="cartao dourado">
+        <span class="lbl">Atalho</span>
+        <h3>Importar um extrato</h3>
+        <p>Envie o CSV do seu banco e o Compass separa o que se repete todo mês do que foi gasto único. Você confirma antes de qualquer coisa entrar.</p>
+        <button class="btn btn-primario" type="button" id="irImportar">Escolher arquivo</button>
+      </div>
+    </section>
+
+    <section class="passo escondido" id="passo2">
+      <div class="kick">Passo três</div>
+      <h2>Uma meta para a sobra</h2>
+      <p class="apoio" id="textoMeta"></p>
+      <div id="opcoesMeta" style="border-top:1px solid #1f1c18"></div>
+    </section>
+
+    <div class="onb-botoes">
+      <button class="btn" type="button" id="voltar">Voltar</button>
+      <button class="btn btn-primario" type="button" id="avancar">Continuar</button>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

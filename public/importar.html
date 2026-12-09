@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: importar extrato</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass <span class="saudacao" id="saudacao"></span></div>
+    <nav>
+      <a href="painel.html">Painel</a>
+      <a href="gastos.html">Gastos fixos</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="projecao.html">Projeção</a>
+      <a href="metas.html">Metas</a>
+    </nav>
+    <div class="topo-fim">
+      <span class="mes-atual" id="mesAtual"></span>
+      <button class="btn btn-fantasma btn-pequeno" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <main style="max-width:680px">
+    <div class="kick">Importar extrato</div>
+    <h1>Traga o extrato do seu banco</h1>
+    <p class="apoio">Envie o arquivo CSV do extrato. O Compass procura as cobranças que se repetem em pelo menos três meses e pergunta quais são gastos fixos. Nada entra sem a sua confirmação.</p>
+
+    <div class="caixa-arquivo">
+      <div class="campo">
+        <label for="arquivo">Arquivo CSV (data;descrição;valor)</label>
+        <input type="file" id="arquivo" accept=".csv">
+      </div>
+      <p class="miudo">Não tem um extrato à mão? <a href="#" id="usarExemplo">Use o extrato de exemplo</a>.</p>
+      <p class="erro escondido" id="erro"></p>
+    </div>
+
+    <section class="escondido" id="resultado" style="margin-top:28px">
+      <h2 id="resultadoTitulo"></h2>
+      <p class="apoio" id="resultadoTexto"></p>
+      <div class="lista-import" id="lista"></div>
+      <div class="modal-acoes">
+        <a class="btn btn-fantasma" href="painel.html">Cancelar</a>
+        <button class="btn btn-primario" id="confirmar"></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/importar.js"></script>
+</body>
+</html>

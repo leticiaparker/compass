@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="auth">
+
+    <section class="auth-lado">
+      <div class="marca">
+        <img src="img/bussola-clara.svg" alt="">
+        Compass <span>orientador financeiro</span>
+      </div>
+
+      <div>
+        <h1>Seus gastos fixos, sem planilha e sem susto no fim do mês.</h1>
+        <p>Você lança o que sai todo mês, separa o que é pessoal do que é do trabalho, e o Compass mostra quanto sobra, antes de você gastar.</p>
+      </div>
+
+      <div class="passos-auth">
+        <div><strong>01</strong> Lance uma vez, repete todo mês</div>
+        <div><strong>02</strong> Desligue um gasto e veja o impacto na hora</div>
+        <div><strong>03</strong> Pessoal e trabalho contados em separado</div>
+      </div>
+    </section>
+
+    <section class="auth-form">
+      <form id="formAuth">
+        <div class="seg">
+          <label><input type="radio" name="modo" value="login" checked> Entrar</label>
+          <label><input type="radio" name="modo" value="cadastro"> Criar conta</label>
+        </div>
+
+        <div>
+          <h2 id="titulo">Bom te ver de novo</h2>
+          <p id="subtitulo" class="apoio">Entre para ver como está o seu mês.</p>
+        </div>
+
+        <div class="campo escondido" id="campoNome">
+          <label for="nome">Nome</label>
+          <input class="input" type="text" id="nome" placeholder="Como você quer ser chamado">
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input class="input" type="email" id="email" placeholder="voce@email.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <div class="linha-senha">
+            <input class="input" type="password" id="senha" placeholder="Sua senha" required>
+            <button class="btn btn-pequeno" type="button" id="mostrarSenha">Mostrar</button>
+          </div>
+          <div class="forca escondido" id="forca">
+            <span></span><span></span><span></span>
+            <em id="forcaTexto">curta demais</em>
+          </div>
+        </div>
+
+        <div id="linhaLembrar" class="entre">
+          <label class="check"><input type="checkbox" id="lembrar" checked> Manter conectado</label>
+          <a href="#" id="esqueci">Esqueci a senha</a>
+        </div>
+
+        <label class="check escondido" id="linhaTermos">
+          <input type="checkbox" id="termos">
+          <span>Concordo com os <a href="#">termos de uso</a> e com a <a href="#">política de privacidade</a>.</span>
+        </label>
+
+        <p class="erro escondido" id="erro"></p>
+
+        <button class="btn btn-primario btn-bloco" type="submit" id="botaoEnviar">Entrar</button>
+
+        <div class="ou">ou</div>
+
+        <div class="acoes">
+          <button class="btn" type="button" style="flex:1" id="google">Continuar com Google</button>
+          <button class="btn" type="button" style="flex:1" id="apple">Continuar com Apple</button>
+        </div>
+
+        <p class="miudo" id="rodape">Seus dados ficam guardados no banco de dados do Compass. Para testar: demo@compass.com / compass123</p>
+      </form>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

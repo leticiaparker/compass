@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass: metas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img src="img/bussola.svg" alt="">Compass <span class="saudacao" id="saudacao"></span></div>
+    <nav>
+      <a href="painel.html">Painel</a>
+      <a href="gastos.html">Gastos fixos</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="projecao.html">Projeção</a>
+      <a href="metas.html" aria-current="page">Metas</a>
+    </nav>
+    <div class="topo-fim">
+      <span class="mes-atual" id="mesAtual"></span>
+      <button class="btn btn-fantasma btn-pequeno" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="kick">Metas</div>
+    <h1>A sobra do mês tem destino</h1>
+    <p class="apoio" id="resumo"></p>
+
+    <div class="colunas" style="margin-top:20px">
+      <div class="coluna-principal">
+        <div class="meta-caixa">
+          <div class="acoes" style="align-items:baseline">
+            <h2 style="margin:0;font-size:25px" id="metaNome"></h2>
+            <span class="tag tag-destaque" id="metaTag"></span>
+          </div>
+          <div class="valor-grande num" style="font-size:38px;margin-top:12px">
+            <span id="metaAtual"></span> <span class="miudo" style="font-size:17px">de <span id="metaAlvo"></span></span>
+          </div>
+          <div class="meta-barra"><div id="metaBarra"></div></div>
+          <div class="entre miudo">
+            <span class="num" id="metaPorcentagem"></span>
+            <span class="num" id="metaFalta"></span>
+          </div>
+
+          <div class="guardar">
+            <label class="lbl" for="mensal">Quanto guardar por mês</label>
+            <div class="linha">
+              <input type="range" id="mensal" min="0" step="20">
+              <span class="valor-grande num" style="font-size:26px;min-width:130px;text-align:right" id="mensalTexto"></span>
+            </div>
+            <p class="apoio" id="prazo"></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lateral">
+        <div class="lbl">Sugestões de corte</div>
+        <div id="cortes"></div>
+        <div style="padding-top:16px">
+          <div class="lbl">Economia possível</div>
+          <div class="valor-grande num destaque" style="font-size:28px" id="economia"></div>
+          <div class="miudo" id="economiaAno"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/metas.js"></script>
+</body>
+</html>
