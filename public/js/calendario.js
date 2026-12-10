@@ -1,6 +1,65 @@
 let mesVisto = HOJE.getMonth();
 let anoVisto = HOJE.getFullYear();
 
+const feriadosPorAno = {};
+
+async function carregarFeriados(ano) {
+  if (feriadosPorAno[ano]) {
+    return;
+  }
+  try {
+    feriadosPorAno[ano] = await api('GET', '/api/feriados/' + ano);
+  } catch (erro) {
+    feriadosPorAno[ano] = { disponivel: false, feriados: [] };
+  }
+}
+
+function feriadoDoDia(dia) {
+  const info = feriadosPorAno[anoVisto];
+  if (!info) {
+    return null;
+  }
+  const data = anoVisto + '-' + String(mesVisto + 1).padStart(2, '0') + '-' + String(dia).padStart(2, '0');
+  return info.feriados.find(f => f.data === data) || null;
+}
+
+function desenharFeriados(lista) {
+  const caixa = document.getElementById('feriados');
+  caixa.innerHTML = '';
+  const info = feriadosPorAno[anoVisto];
+
+  if (!info) {
+    caixa.textContent = 'Buscando feriados...';
+    return;
+  }
+  if (!info.disponivel) {
+    caixa.textContent = 'Não foi possível consultar os feriados agora (sem internet ou BrasilAPI fora do ar).';
+    return;
+  }
+
+  let algum = false;
+  for (let dia = 1; dia <= diasNoMes(anoVisto, mesVisto); dia++) {
+    const feriado = feriadoDoDia(dia);
+    if (!feriado) {
+      continue;
+    }
+    algum = true;
+    const contas = lista.filter(g => g.dia === dia);
+    const p = document.createElement('p');
+    const titulo = document.createElement('strong');
+    titulo.textContent = 'Dia ' + dia + ': ' + feriado.nome;
+    p.appendChild(titulo);
+    p.appendChild(document.createElement('br'));
+    p.appendChild(document.createTextNode(contas.length
+      ? 'Vence ' + contas.map(g => g.nome).join(', ') + '. Boleto pago no feriado só compensa no próximo dia útil: pague antes.'
+      : 'Nenhuma conta vence neste dia.'));
+    caixa.appendChild(p);
+  }
+  if (!algum) {
+    caixa.textContent = 'Nenhum feriado nacional neste mês.';
+  }
+}
+
 function fase() {
   const visto = anoVisto * 12 + mesVisto;
   const atual = HOJE.getFullYear() * 12 + HOJE.getMonth();
@@ -44,6 +103,12 @@ function notaDoMes() {
     : 'Previsto: ' + fmt0(totalMes) + ' de fixos, sem contas de época · sobra estimada de ' + fmt0(sobraPrevista);
 }
 
+async function mudarMes() {
+  desenhar();
+  await carregarFeriados(anoVisto);
+  desenhar();
+}
+
 function desenhar() {
   const lista = ativos();
   document.getElementById('mesTitulo').textContent = maiuscula(MESES[mesVisto]) + ' ' + anoVisto;
@@ -63,9 +128,14 @@ function desenhar() {
     const ehHoje = fase() === 0 && dia === HOJE.getDate();
 
     const celula = document.createElement('div');
-    celula.className = 'dia-cal' + (doDia.length ? ' tem' : '') + (ehHoje ? ' hoje' : '');
+    const feriado = feriadoDoDia(dia);
+    celula.className = 'dia-cal' + (doDia.length ? ' tem' : '') + (ehHoje ? ' hoje' : '') + (feriado ? ' feriado' : '');
 
-    celula.title = doDia.map(g => g.nome + ': ' + fmt(g.valor)).join('\n');
+    const dicas = doDia.map(g => g.nome + ': ' + fmt(g.valor));
+    if (feriado) {
+      dicas.unshift('Feriado: ' + feriado.nome);
+    }
+    celula.title = dicas.join('\n');
 
     let pontos = '';
     doDia.forEach(g => {
@@ -79,6 +149,8 @@ function desenhar() {
       <span class="total num">${doDia.length ? fmt0(somar(doDia)) : ''}</span>`;
     grade.appendChild(celula);
   }
+
+  desenharFeriados(lista);
 
   const legenda = document.getElementById('legenda');
   legenda.innerHTML = '';
@@ -109,7 +181,7 @@ document.getElementById('anterior').addEventListener('click', () => {
     mesVisto = 11;
     anoVisto = anoVisto - 1;
   }
-  desenhar();
+  mudarMes();
 });
 
 document.getElementById('proximo').addEventListener('click', () => {
@@ -118,16 +190,16 @@ document.getElementById('proximo').addEventListener('click', () => {
     mesVisto = 0;
     anoVisto = anoVisto + 1;
   }
-  desenhar();
+  mudarMes();
 });
 
 document.getElementById('hoje').addEventListener('click', () => {
   mesVisto = HOJE.getMonth();
   anoVisto = HOJE.getFullYear();
-  desenhar();
+  mudarMes();
 });
 
 window.onload = async () => {
   await carregarDados();
-  desenhar();
+  mudarMes();
 };

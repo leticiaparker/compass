@@ -19,3 +19,7 @@ Entrar / criar conta → configuração em 3 passos → painel do mês, gastos f
 ## Tecnologias
 
 HTML, CSS e JavaScript no navegador; Node.js (módulo `http`) no servidor, com uma API JSON; SQLite como banco de dados.
+
+## API externa
+
+A tela de Calendário mostra os feriados nacionais usando a [BrasilAPI](https://brasilapi.com.br) (gratuita, sem chave). O navegador chama a nossa rota `GET /api/feriados/:ano`, e o `server.js` consulta `https://brasilapi.com.br/api/feriados/v1/:ano`, guarda o resultado em memória e devolve para a página. Sem internet, o calendário continua funcionando, só sem os feriados.

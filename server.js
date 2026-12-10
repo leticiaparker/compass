@@ -18,6 +18,9 @@ const TIPOS = {
 
 const CATEGORIAS = ['Moradia', 'Trabalho', 'Saúde', 'Transporte', 'Assinaturas', 'Educação'];
 
+const URL_FERIADOS = 'https://brasilapi.com.br/api/feriados/v1/';
+const cacheFeriados = {};
+
 banco.criarDemo();
 
 function responderJSON(resposta, status, objeto) {
@@ -74,6 +77,25 @@ function limparGasto(g) {
     valor: Number(g.valor),
     obs: String(g.obs || '')
   };
+}
+
+async function buscarFeriados(ano) {
+  if (cacheFeriados[ano]) {
+    return { disponivel: true, feriados: cacheFeriados[ano] };
+  }
+  try {
+    const resposta = await fetch(URL_FERIADOS + ano, { signal: AbortSignal.timeout(5000) });
+    if (!resposta.ok) {
+      throw new Error('BrasilAPI respondeu ' + resposta.status);
+    }
+    const lista = await resposta.json();
+    const feriados = lista.map(f => ({ data: String(f.date), nome: String(f.name) }));
+    cacheFeriados[ano] = feriados;
+    return { disponivel: true, feriados: feriados };
+  } catch (erro) {
+    console.log('Não foi possível buscar os feriados de ' + ano + ': ' + erro.message);
+    return { disponivel: false, feriados: [] };
+  }
 }
 
 function entregarArquivo(url, resposta) {
@@ -146,6 +168,15 @@ function tratarApi(metodo, url, requisicao, resposta) {
 
   if (metodo === 'GET' && url === '/api/dados') {
     return responderJSON(resposta, 200, banco.dadosDoUsuario(usuario.id));
+  }
+
+  if (metodo === 'GET' && url.startsWith('/api/feriados/')) {
+    const ano = Number(url.split('/')[3]);
+    if (!(ano >= 1900 && ano <= 2199)) {
+      return responderJSON(resposta, 400, { erro: 'Ano inválido.' });
+    }
+    buscarFeriados(ano).then(resultado => responderJSON(resposta, 200, resultado));
+    return;
   }
 
   if (metodo === 'PUT' && url === '/api/renda') {

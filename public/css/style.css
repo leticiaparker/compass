@@ -698,3 +698,6 @@ main {
 }
 
 .escondido { display: none; }
+
+.dia-cal.feriado { outline: 2px dashed #b68235; outline-offset: -3px; }
+.feriados-lista p { margin: 8px 0; font-size: 13px; }
